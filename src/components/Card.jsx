@@ -1,50 +1,70 @@
-import car from "../data/car";
 import { Link } from "react-router-dom";
+import { Eye, Pencil, Trash2 } from "lucide-react";
 
-const Card = ( props ) => {
-    const { car } = props;
+const Card = ({ car, handleDelete, handleEdit }) => {
   return (
-    <>
-    <Link to={`/model/${car.id}`}>
-    <div className="bg-gray-900 mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-blue-600 hover:scale-105 transition-all duration-300">
+    <div className="group bg-zinc-900 mt-10 rounded-3xl overflow-hidden border border-zinc-800 shadow-xl hover:shadow-blue-500/20 hover:border-blue-500 transition-all duration-500">
 
-      <img
-        src={car.image}
-        alt={car.name}
-        className="w-full h-100 object-cover"
-      />
+      {/* Image */}
+      <div className="overflow-hidden">
+        <img
+          src={car.image}
+          alt={car.name}
+          className="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-700"
+        />
+      </div>
 
-      <div className="p-5">
+      {/* Content */}
+      <div className="p-6">
 
-        <span className="bg-blue-600 text-white text-xs px-3 py-1 rounded-full">
-          {car.category}
-        </span>
+        <div className="flex items-center justify-between mb-3">
+          <span className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
+            {car.category}
+          </span>
 
-        <h2 className="text-2xl font-bold text-white mt-4">
+          <h3 className="text-2xl font-bold text-blue-500">
+            ${car.price}
+          </h3>
+        </div>
+
+        <h2 className="text-3xl font-bold text-white mb-3">
           {car.name}
         </h2>
 
-        <p className="text-gray-400 mt-3 text-sm">
+        <p className="text-gray-400 text-sm leading-7 h-20 overflow-hidden">
           {car.description}
         </p>
 
-        <div className="flex justify-between items-center mt-6">
+        {/* Buttons */}
+        <div className="grid grid-cols-3 gap-3 mt-6">
 
-          <h3 className="text-blue-500 text-xl font-bold">
-            {car.price}
-          </h3>
+          <Link
+            to={`/model/${car._id}`}
+            className="flex items-center justify-center gap-2 bg-white text-black py-2 rounded-xl font-semibold hover:bg-blue-600 hover:text-white transition"
+          >
+            <Eye size={18} />
+            View
+          </Link>
 
-          <button className="bg-white text-black px-5 py-2 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition">
-            View Details
+          <button
+            onClick={() => handleEdit(car)}
+            className="flex items-center justify-center gap-2 bg-yellow-500 text-white py-2 rounded-xl font-semibold hover:bg-yellow-600 transition"
+          >
+            <Pencil size={18} />
+            Edit
+          </button>
+
+          <button
+            onClick={() => handleDelete(car._id)}
+            className="flex items-center justify-center gap-2 bg-red-600 text-white py-2 rounded-xl font-semibold hover:bg-red-700 transition"
+          >
+            <Trash2 size={18} />
+            Delete
           </button>
 
         </div>
-
       </div>
-
     </div>
-    </Link>
-    </>
   );
 };
 
